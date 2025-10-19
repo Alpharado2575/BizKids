@@ -1,0 +1,90 @@
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center py-4">
+      <!-- Logo -->
+      <div class="flex items-center space-x-3">
+        <a href="index.html" class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center">
+            <span class="text-white font-bold text-lg">B</span>
+          </div>
+          <span class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">BizKids</span>
+        </a>
+      </div>
+
+      <!-- Navigation Links - Desktop -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="index.html" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-all duration-300">Beranda</a>
+        <a href="lesson.html" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-all duration-300">Pelajaran</a>
+        <a href="quiz.html" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-all duration-300">Kuis</a>
+        <a href="calculator.html" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-all duration-300">Simulasi Laba</a>
+        <a href="certificate.html" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-all duration-300">Sertifikat</a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <div class="md:hidden">
+        <button id="mobile-menu-button" class="text-gray-700 hover:text-purple-600 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden pb-4">
+      <div class="flex flex-col space-y-4">
+        <a href="index.html" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-all duration-300 border-l-4 border-transparent hover:border-purple-500 pl-3 py-2">Beranda</a>
+        <a href="lesson.html" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-all duration-300 border-l-4 border-transparent hover:border-purple-500 pl-3 py-2">Pelajaran</a>
+        <a href="quiz.html" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-all duration-300 border-l-4 border-transparent hover:border-purple-500 pl-3 py-2">Kuis</a>
+        <a href="calculator.html" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-all duration-300 border-l-4 border-transparent hover:border-purple-500 pl-3 py-2">Simulasi Laba</a>
+        <a href="certificate.html" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-all duration-300 border-l-4 border-transparent hover:border-purple-500 pl-3 py-2">Sertifikat</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Mobile menu functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuButton && mobileMenu) {
+      mobileMenuButton.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+        
+        // Ubah ikon menu
+        const icon = mobileMenuButton.querySelector('svg');
+        if (mobileMenu.classList.contains('hidden')) {
+          icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+        } else {
+          icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+        }
+      });
+    }
+    
+    // Set active nav link untuk mobile
+    const currentPage = window.location.pathname.split('/').pop();
+    const mobileNavLinks = document.querySelectorAll('#mobile-menu .nav-link');
+    
+    mobileNavLinks.forEach(link => {
+      const linkHref = link.getAttribute('href');
+      if (linkHref === currentPage) {
+        link.classList.add('active-nav-link');
+        link.classList.add('border-purple-500');
+        link.classList.add('text-purple-600');
+      }
+    });
+  });
+</script>
+
+<style>
+  .active-nav-link {
+    color: #7c3aed !important;
+    font-weight: 600;
+  }
+  
+  #mobile-menu {
+    transition: all 0.3s ease-in-out;
+  }
+</style>

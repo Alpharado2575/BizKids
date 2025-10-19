@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Kuis - BizKids</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+    body {
+      font-family: 'Comic Neue', cursive;
+    }
+    .correct-answer {
+      background-color: #d1fae5;
+      border-color: #10b981;
+    }
+    .wrong-answer {
+      background-color: #fee2e2;
+      border-color: #ef4444;
+    }
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: #f59e0b;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    .celebration {
+      animation: celebration 2s ease-in-out infinite;
+    }
+    @keyframes celebration {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.1) rotate(5deg); }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-yellow-300 via-pink-200 to-blue-300 min-h-screen flex flex-col">
+  <!-- Navbar Container -->
+  <div id="navbar-container"></div>
+
+  <main class="flex-grow max-w-4xl mx-auto p-8">
+    <div id="result-content">
+      <!-- Konten hasil akan diisi oleh JavaScript -->
+    </div>
+  </main>
+
+  <!-- Footer Container -->
+  <div id="footer-container"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const answers = JSON.parse(localStorage.getItem('quizAnswers')) || {};
+      const correctAnswers = { 1: 'B', 2: 'A', 3: 'A' };
+      const answerTexts = {
+        1: {
+          'A': 'Sesuatu yang dijual',
+          'B': 'Rencana untuk mendapatkan keuntungan',
+          'C': 'Hobi saja'
+        },
+        2: {
+          'A': 'Uang yang keluar untuk menjalankan bisnis',
+          'B': 'Uang yang masuk dari penjualan',
+          'C': 'Tidak penting dalam bisnis'
+        },
+        3: {
+          'A': 'Pendapatan - Biaya',
+          'B': 'Pendapatan + Biaya',
+          'C': 'Hanya pendapatan'
+        }
+      };
+      
+      let score = 0;
+      Object.keys(answers).forEach(question => {
+        if (answers[question] === correctAnswers[question]) {
+          score++;
+        }
+      });
+      
+      const percentage = (score / 3) * 100;
+      const resultContent = document.getElementById('result-content');
+      
+      let resultHTML = '';
+      
+      if (percentage >= 70) {
+        // Lulus - tampilkan animasi konfeti
+        createConfetti();
+        resultHTML = `
+          <div class="text-center mb-8 celebration">
+            <div class="text-6xl mb-4">🎉</div>
+            <h1 class="text-4xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">Selamat! Kamu Lulus!</h1>
+            <p class="text-xl mb-6">Kamu berhasil menjawab <span class="font-bold">${score} dari 3</span> soal dengan benar.</p>
+            <div class="w-full bg-gray-200 rounded-full h-6 mb-6 mx-auto max-w-md">
+              <div class="bg-gradient-to-r from-green-500 to-blue-500 h-6 rounded-full transition-all duration-1000" style="width: ${percentage}%"></div>
+            </div>
+            <p class="text-2xl font-bold text-green-600 mb-8">Nilai: ${Math.round(percentage)}/100</p>
+            <div class="space-y-4">
+              <a href="certificate.html" class="inline-block bg-gradient-to-r from-green-500 to-blue-500 text-white px-8 py-4 rounded-full text-xl font-bold hover:from-green-600 hover:to-blue-600 transition-all transform hover:scale-105 shadow-lg">
+                🏆 Dapatkan Sertifikat
+              </a>
+              <br>
+              <a href="quiz.html" class="inline-block bg-purple-500 text-white px-6 py-3 rounded-lg hover:bg-purple-600 transition-all">
+                🔄 Coba Kuis Lain
+              </a>
+            </div>
+          </div>
+        `;
+      } else {
+        // Tidak lulus
+        resultHTML = `
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">😊</div>
+            <h1 class="text-4xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">Terima Kasih Telah Mencoba!</h1>
+            <p class="text-xl mb-6">Kamu menjawab <span class="font-bold">${score} dari 3</span> soal dengan benar.</p>
+            <div class="w-full bg-gray-200 rounded-full h-6 mb-6 mx-auto max-w-md">
+              <div class="bg-gradient-to-r from-yellow-500 to-orange-500 h-6 rounded-full transition-all duration-1000" style="width: ${percentage}%"></div>
+            </div>
+            <p class="text-2xl font-bold text-yellow-600 mb-8">Nilai: ${Math.round(percentage)}/100</p>
+            <p class="mb-6 text-lg">Jangan menyerah! Pelajari lagi materinya dan coba sekali lagi.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="lesson.html" class="bg-purple-500 text-white px-6 py-3 rounded-lg hover:bg-purple-600 transition-all text-center">
+                📚 Pelajari Lagi
+              </a>
+              <a href="quiz.html" class="bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition-all text-center">
+                🔄 Coba Lagi
+              </a>
+            </div>
+          </div>
+        `;
+      }
+      
+      // Tambahkan review jawaban
+      resultHTML += `
+        <div class="bg-white p-6 rounded-2xl shadow-lg mt-8">
+          <h3 class="text-2xl font-bold mb-6 text-purple-700 text-center">📋 Review Jawabanmu</h3>
+          <div class="space-y-6">
+            <div class="p-4 rounded-xl border-2 ${answers[1] === correctAnswers[1] ? 'correct-answer' : 'wrong-answer'}">
+              <div class="flex items-center mb-3">
+                <div class="w-8 h-8 ${answers[1] === correctAnswers[1] ? 'bg-green-500' : 'bg-red-500'} text-white rounded-full flex items-center justify-center font-bold mr-3">
+                  ${answers[1] === correctAnswers[1] ? '✓' : '✗'}
+                </div>
+                <h4 class="font-bold text-lg">Soal 1: Apa itu ide bisnis?</h4>
+              </div>
+              <p class="mb-2"><strong>Jawabanmu:</strong> <span class="font-medium">${answerTexts[1][answers[1]] || 'Tidak dijawab'}</span></p>
+              <p><strong>Jawaban benar:</strong> <span class="font-medium text-green-600">${answerTexts[1][correctAnswers[1]]}</span></p>
+              ${answers[1] !== correctAnswers[1] ? `
+                <div class="mt-3 p-3 bg-blue-50 rounded-lg">
+                  <p class="text-blue-700 text-sm"><strong>Penjelasan:</strong> Ide bisnis adalah rencana untuk mendapatkan keuntungan, bukan hanya sesuatu yang dijual atau hobi saja.</p>
+                </div>
+              ` : ''}
+            </div>
+            
+            <div class="p-4 rounded-xl border-2 ${answers[2] === correctAnswers[2] ? 'correct-answer' : 'wrong-answer'}">
+              <div class="flex items-center mb-3">
+                <div class="w-8 h-8 ${answers[2] === correctAnswers[2] ? 'bg-green-500' : 'bg-red-500'} text-white rounded-full flex items-center justify-center font-bold mr-3">
+                  ${answers[2] === correctAnswers[2] ? '✓' : '✗'}
+                </div>
+                <h4 class="font-bold text-lg">Soal 2: Biaya adalah...?</h4>
+              </div>
+              <p class="mb-2"><strong>Jawabanmu:</strong> <span class="font-medium">${answerTexts[2][answers[2]] || 'Tidak dijawab'}</span></p>
+              <p><strong>Jawaban benar:</strong> <span class="font-medium text-green-600">${answerTexts[2][correctAnswers[2]]}</span></p>
+              ${answers[2] !== correctAnswers[2] ? `
+                <div class="mt-3 p-3 bg-blue-50 rounded-lg">
+                  <p class="text-blue-700 text-sm"><strong>Penjelasan:</strong> Biaya adalah uang yang keluar untuk menjalankan bisnis, seperti bahan baku, transportasi, dan peralatan.</p>
+                </div>
+              ` : ''}
+            </div>
+            
+            <div class="p-4 rounded-xl border-2 ${answers[3] === correctAnswers[3] ? 'correct-answer' : 'wrong-answer'}">
+              <div class="flex items-center mb-3">
+                <div class="w-8 h-8 ${answers[3] === correctAnswers[3] ? 'bg-green-500' : 'bg-red-500'} text-white rounded-full flex items-center justify-center font-bold mr-3">
+                  ${answers[3] === correctAnswers[3] ? '✓' : '✗'}
+                </div>
+                <h4 class="font-bold text-lg">Soal 3: Laba = ?</h4>
+              </div>
+              <p class="mb-2"><strong>Jawabanmu:</strong> <span class="font-medium">${answerTexts[3][answers[3]] || 'Tidak dijawab'}</span></p>
+              <p><strong>Jawaban benar:</strong> <span class="font-medium text-green-600">${answerTexts[3][correctAnswers[3]]}</span></p>
+              ${answers[3] !== correctAnswers[3] ? `
+                <div class="mt-3 p-3 bg-blue-50 rounded-lg">
+                  <p class="text-blue-700 text-sm"><strong>Penjelasan:</strong> Laba dihitung dengan rumus: Pendapatan - Biaya. Ini adalah keuntungan bersih yang kamu dapat.</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+          
+          <div class="text-center mt-8">
+            <button onclick="resetQuiz()" class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition-all">
+              🔄 Mulai Kuis Baru
+            </button>
+          </div>
+        </div>
+      `;
+      
+      resultContent.innerHTML = resultHTML;
+    });
+    
+    function createConfetti() {
+      const colors = ['#f59e0b', '#ef4444', '#10b981', '#3b82f6', '#8b5cf6'];
+      
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.width = Math.random() * 10 + 5 + 'px';
+        confetti.style.height = Math.random() * 10 + 5 + 'px';
+        document.body.appendChild(confetti);
+        
+        setTimeout(() => {
+          confetti.remove();
+        }, 5000);
+      }
+    }
+    
+    function resetQuiz() {
+      localStorage.removeItem('quizAnswers');
+      localStorage.removeItem('quizProgress');
+      window.location.href = 'quiz.html';
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

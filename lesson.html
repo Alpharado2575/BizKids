@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelajaran - BizKids</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+    body {
+      font-family: 'Comic Neue', cursive;
+    }
+    .step-card {
+      transition: all 0.3s ease;
+      border-left: 5px solid;
+    }
+    .step-1 { border-left-color: #8b5cf6; }
+    .step-2 { border-left-color: #f59e0b; }
+    .step-3 { border-left-color: #10b981; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-yellow-300 via-pink-200 to-blue-300 min-h-screen flex flex-col">
+  <!-- Navbar Container -->
+  <div id="navbar-container"></div>
+
+  <main class="flex-grow max-w-4xl mx-auto p-8">
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">Modul: Dasar Kewirausahaan</h1>
+      <p class="text-xl mb-6">Pelajaran ini mengajarkan cara menemukan ide bisnis sederhana seperti jualan kerajinan. Baca dan pahami!</p>
+      <div class="w-24 h-2 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full mx-auto mb-6"></div>
+    </div>
+    
+    <div class="step-card step-1 bg-white p-6 rounded-xl shadow-lg mb-6 hover:shadow-xl transform hover:-translate-y-1">
+      <div class="flex items-start">
+        <div class="w-12 h-12 bg-purple-500 text-white rounded-full flex items-center justify-center text-xl font-bold mr-4">1</div>
+        <div>
+          <h2 class="text-2xl font-bold mb-2 text-purple-700">Temukan Ide Bisnis</h2>
+          <p class="text-lg">Pikirkan apa yang kamu suka, seperti menggambar, memasak, atau membuat kerajinan. Hobi bisa menjadi bisnis yang menyenangkan!</p>
+          <div class="mt-4 p-3 bg-purple-50 rounded-lg">
+            <p class="text-purple-700 font-bold">💡 Contoh:</p>
+            <p>Suka menggambar? Buat kartu ucapan atau stiker lucu!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step-card step-2 bg-white p-6 rounded-xl shadow-lg mb-6 hover:shadow-xl transform hover:-translate-y-1">
+      <div class="flex items-start">
+        <div class="w-12 h-12 bg-yellow-500 text-white rounded-full flex items-center justify-center text-xl font-bold mr-4">2</div>
+        <div>
+          <h2 class="text-2xl font-bold mb-2 text-yellow-700">Rencanakan Bisnismu</h2>
+          <p class="text-lg">Hitung biaya bahan dan tentukan harga jual. Jangan lupa hitung juga waktu yang dibutuhkan!</p>
+          <div class="mt-4 p-3 bg-yellow-50 rounded-lg">
+            <p class="text-yellow-700 font-bold">📝 Tips:</p>
+            <p>Gunakan <a href="calculator.html" class="text-yellow-600 underline">Simulasi Laba</a> untuk berlatih menghitung!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="step-card step-3 bg-white p-6 rounded-xl shadow-lg mb-8 hover:shadow-xl transform hover:-translate-y-1">
+      <div class="flex items-start">
+        <div class="w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center text-xl font-bold mr-4">3</div>
+        <div>
+          <h2 class="text-2xl font-bold mb-2 text-green-700">Mulai Berbisnis!</h2>
+          <p class="text-lg">Promosikan produkmu kepada teman dan keluarga. Jangan takut mencoba dan belajar dari kesalahan!</p>
+          <div class="mt-4 p-3 bg-green-50 rounded-lg">
+            <p class="text-green-700 font-bold">🌟 Ingat:</p>
+            <p>Setiap pengusaha sukses pernah memulai dari kecil!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center">
+      <button onclick="window.location.href='quiz.html'" class="bg-gradient-to-r from-green-500 to-blue-500 text-white px-8 py-4 rounded-full text-xl font-bold hover:from-green-600 hover:to-blue-600 transition-all transform hover:scale-105 shadow-lg">
+        🎯 Lanjut ke Kuis
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer Container -->
+  <div id="footer-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
